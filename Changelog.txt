@@ -1,4 +1,4 @@
-# [1.0.7] - 2026-12-15
+# [1.0.70] - 2026-12-15
 
 ## Added 
 - New preview.png with the correct RimWorld Version number
