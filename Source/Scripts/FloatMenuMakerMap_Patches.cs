@@ -10,11 +10,13 @@ using Verse.AI;
 public class ChillOut : ModSettings
 {
     public float fckICE = 0.6f;
+    public bool joyForever = false;
 
     public override void ExposeData()
     {
         base.ExposeData();
         Scribe_Values.Look(ref fckICE, "fckICE", 0.5f);
+        Scribe_Values.Look(ref joyForever, "joyForever", false);
     }
 }
 
@@ -109,7 +111,7 @@ public class FloatMenuOptionProvider_ChillOut : FloatMenuOptionProvider
     protected override bool Multiselect => false;
 
     protected override FloatMenuOption GetSingleOptionFor(Thing thing, FloatMenuContext context)
-    {
+    { 
 
         Pawn pawn = context.FirstSelectedPawn;
         if (pawn.needs == null || pawn.needs.joy == null)
@@ -157,6 +159,7 @@ public class FloatMenuOptionProvider_ChillOut : FloatMenuOptionProvider
         joyJob.playerForced = true;
         joyJob.count = 756559690;
 
+
         if (pawn.needs.joy.CurLevel > LoadedModManager.GetMod<ChillOutMod>().GetSettings<ChillOut>().fckICE)
         {
 
@@ -187,6 +190,27 @@ public class FloatMenuOptionProvider_ChillOut : FloatMenuOptionProvider
             pawn, joyTarget
 
         );
+    }
+}
+
+[HarmonyPriority(Priority.First)]
+[HarmonyPatch(typeof(JoyUtility), nameof(JoyUtility.JoyTickCheckEnd))]
+public static class Patch_JoyTickCheckEnd
+{
+    static void Prefix(Pawn pawn, ref JoyTickFullJoyAction fullJoyAction)
+    {
+        if (pawn.needs.joy?.CurLevel >= LoadedModManager.GetMod<ChillOutMod>().GetSettings<ChillOut>().fckICE && !LoadedModManager.GetMod<ChillOutMod>().GetSettings<ChillOut>().joyForever && pawn.CurJob?.count == 756559690)
+            pawn.jobs.EndCurrentJob(JobCondition.Succeeded);
+        if (LoadedModManager.GetMod<ChillOutMod>().GetSettings<ChillOut>().joyForever)
+        {
+            if (pawn.CurJob?.count == 756559690)
+            {
+
+                fullJoyAction = JoyTickFullJoyAction.None;
+                pawn.jobs.curDriver.ticksLeftThisToil = 1000;
+                pawn.CurJob.def.casualInterruptible = false;
+            }
+        }
     }
 }
 

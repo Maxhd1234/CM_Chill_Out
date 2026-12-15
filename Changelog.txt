@@ -1,3 +1,10 @@
+# [1.0.7] - 2026-12-15
+
+## Added 
+- New preview.png with the correct RimWorld Version number
+- New Setting to make pawns do a joy activity forever
+- New localization for the settings
+
 # [1.0.6] - 2026-10-11
 
 ## Fixed 

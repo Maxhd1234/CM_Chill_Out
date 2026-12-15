@@ -17,7 +17,7 @@ public class ChillOutMod : Mod
     {
         settings = GetSettings<ChillOut>();
         var harmony = new Harmony("KT.ChillOut");
-        harmony.PatchAll();
+            harmony.PatchAll();
         _instance = this;
     }
 
@@ -28,10 +28,10 @@ public class ChillOutMod : Mod
 
         float fckICE2 = settings.fckICE;
         fckICE2 = listingStandard.SliderLabeled(
-            "Joy threshold: " + fckICE2.ToString("P0"),
+            "KT_Chill_Out_S_JoyThreshold_Label".Translate() + fckICE2.ToString("P0"),
             fckICE2,
             0f,
-            1f
+            1f,0.5f, "KT_Chill_Out_S_JoyThreshold_Tooltip".Translate()
         );
 
         settings.fckICE = (float)Math.Round(fckICE2, 2);
@@ -40,6 +40,8 @@ public class ChillOutMod : Mod
         {
             settings.fckICE = fckICE2;
         }
+        listingStandard.Gap(24);
+        listingStandard.CheckboxLabeled("KT_Chill_Out_S_JoyForever_Label".Translate(), ref settings.joyForever, "KT_Chill_Out_S_JoyForever_Tooltip".Translate());
 
         listingStandard.End();
     }

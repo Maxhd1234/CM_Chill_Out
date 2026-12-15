@@ -6,4 +6,8 @@
   <KT_Chill_Out_Water_Too_Cold>水温太低了，没法在这游泳！</KT_Chill_Out_Water_Too_Cold>
   <KT_Chill_Out_Cannot_Swim>不能在这游泳</KT_Chill_Out_Cannot_Swim>
   <KT_Chill_Out_Swim>去这游泳</KT_Chill_Out_Swim>
+  <KT_Chill_Out_S_JoyThreshold_Label>娱乐阈值：</KT_Chill_Out_S_JoyThreshold_Label>
+  <KT_Chill_Out_S_JoyForever_Label>娱乐至死：</KT_Chill_Out_S_JoyForever_Label>
+  <KT_Chill_Out_S_JoyThreshold_Tooltip>设置小人应在娱乐值达到多少时停止娱乐（“娱乐至死”开启时此项被忽略）</KT_Chill_Out_S_JoyThreshold_Tooltip>
+  <KT_Chill_Out_S_JoyForever_Tooltip>小人会一直“开心地”玩到饿死为止。</KT_Chill_Out_S_JoyForever_Tooltip>
 </LanguageData>
